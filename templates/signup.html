@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-user-plus"></i> Create Account</h1>
+        <p>Register with Face Recognition</p>
+    </div>
+    
+    <div class="form-container">
+        <div id="message"></div>
+        
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="username"><i class="fas fa-user"></i> Username</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password"><i class="fas fa-key"></i> Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <div class="video-container">
+                <video id="video" width="300" height="225" autoplay></video>
+                <div>
+                    <button type="button" id="capture" class="capture-btn">
+                        <i class="fas fa-camera"></i> Capture Face
+                    </button>
+                    <button type="button" id="startCapture" class="capture-btn">
+                        <i class="fas fa-video"></i> Start Auto Capture
+                    </button>
+                </div>
+                <div id="captureCount">Faces captured: 0</div>
+                <canvas id="canvas"></canvas>
+            </div>
+            
+            <button type="submit" class="btn">
+                <i class="fas fa-user-plus"></i> Sign Up
+            </button>
+        </form>
+        
+        <div class="link">
+            <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/signup.js') }}"></script>
+{% endblock %}

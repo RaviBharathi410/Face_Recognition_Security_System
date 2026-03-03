@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Security System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-shield-alt"></i> Security System
+        </div>
+        <div class="nav-links">
+            <span>Welcome, {{ username }}</span>
+            <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="welcome-section">
+            <h1>Welcome to Your Security Dashboard</h1>
+            <p>Your face recognition security system is active and monitoring</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-user-check"></i>
+                <h3>Face Registered</h3>
+                <p>Your face is successfully enrolled in the system</p>
+            </div>
+            
+            <div class="stat-card">
+                <i class="fas fa-lock"></i>
+                <h3>System Status</h3>
+                <p>Security System: <span style="color: green;">Active</span></p>
+            </div>
+            
+            <div class="stat-card">
+                <i class="fas fa-history"></i>
+                <h3>Last Login</h3>
+                <p>Recently authenticated</p>
+            </div>
+        </div>
+        
+        <div class="security-feed">
+            <h2><i class="fas fa-video"></i> Security Features</h2>
+            <ul>
+                <li>Real-time face recognition</li>
+                <li>Multi-factor authentication</li>
+                <li>Secure user database</li>
+                <li>Automatic face enrollment</li>
+                <li>Live video monitoring</li>
+                <li>Encrypted data storage</li>
+                <li>Access logging</li>
+                <li>Mobile-responsive design</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
